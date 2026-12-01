@@ -6,6 +6,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- **Simplified Chinese interface** (`zh.json`): every window, status, error message and log line is translated. Chinese Windows picks it up automatically; the language switch in Settings lists 简体中文. Chinese uses a single plural form, so no new plural rule was needed.
+
 ## [1.1.0] - 2026-10-15
 
 ### Added
