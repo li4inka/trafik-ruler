@@ -18,7 +18,7 @@ public sealed class AppSettings
     /// <summary>Глобальная пауза всех правил.</summary>
     public bool Paused { get; set; }
 
-    /// <summary>Язык интерфейса: "auto" (по языку Windows) или код языка ("en", "ru").</summary>
+    /// <summary>Язык интерфейса: "auto" (по языку Windows) или код языка ("en", "zh", "ru").</summary>
     public string Language { get; set; } = Loc.Auto;
 }
 

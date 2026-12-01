@@ -18,6 +18,7 @@ public class LocalizationTests
     {
         ["en"] = ["one", "other"],
         ["ru"] = ["one", "few", "many"],
+        ["zh"] = ["other"],
     };
 
     private static IReadOnlyDictionary<string, JsonElement> Table(string code) => Loc.Table(code);
@@ -106,6 +107,8 @@ public class LocalizationTests
     [InlineData("en-US", null, "en")]
     [InlineData("de-DE", null, "en")]
     [InlineData("uk-UA", null, "en")]
+    [InlineData("zh-CN", null, "zh")]
+    [InlineData("en-US", "zh-CN", "zh")]
     // Английская Windows, но русский первым в списке языков пользователя
     [InlineData("en-US", "ru", "ru")]
     [InlineData("en-US", "ru-RU", "ru")]

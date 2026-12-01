@@ -21,6 +21,7 @@ public sealed class Loc : INotifyPropertyChanged
     public static IReadOnlyList<(string Code, string NativeName)> Languages { get; } =
     [
         ("en", "English"),
+        ("zh", "简体中文"),
         ("ru", "Русский"),
     ];
 
@@ -82,12 +83,21 @@ public sealed class Loc : INotifyPropertyChanged
     /// </summary>
     public static string Detect(CultureInfo ui, string? firstPreferred = null)
     {
+        // Simplified Chinese UI: any zh-* culture (including zh-Hant, which has no separate table yet).
+        if (IsChinese(ui.Name) || IsChinese(firstPreferred))
+            return "zh";
         if (ui.TwoLetterISOLanguageName == "ru")
             return "ru";
         if (firstPreferred != null && (firstPreferred == "ru" || firstPreferred.StartsWith("ru-", StringComparison.OrdinalIgnoreCase)))
             return "ru";
         return Fallback;
     }
+
+    private static bool IsChinese(string? cultureName) =>
+        !string.IsNullOrEmpty(cultureName)
+        && (cultureName.Equals("zh", StringComparison.OrdinalIgnoreCase)
+            || cultureName.StartsWith("zh-", StringComparison.OrdinalIgnoreCase)
+            || cultureName.StartsWith("zh_", StringComparison.OrdinalIgnoreCase));
 
     /// <summary>Первый язык из списка пользователя (HKCU\Control Panel\International\User Profile\Languages).</summary>
     private static string? FirstPreferredLanguage()

@@ -232,7 +232,8 @@
                                     <ItemsControl ItemsSource="{Binding LanguageOptions}">
                                         <ItemsControl.ItemsPanel>
                                             <ItemsPanelTemplate>
-                                                <StackPanel Orientation="Horizontal" />
+                                                <!-- Wrap: with more than a couple of languages the row no longer fits one line of the 380 px flyout. -->
+                                                <WrapPanel Orientation="Horizontal" />
                                             </ItemsPanelTemplate>
                                         </ItemsControl.ItemsPanel>
                                         <ItemsControl.ItemTemplate>

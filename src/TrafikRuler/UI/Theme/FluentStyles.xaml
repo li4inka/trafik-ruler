@@ -210,7 +210,7 @@
         <Setter Property="Template">
             <Setter.Value>
                 <ControlTemplate TargetType="RadioButton">
-                    <Border x:Name="Bd" CornerRadius="4" Padding="12,5" Margin="1" Background="Transparent"
+                    <Border x:Name="Bd" CornerRadius="4" Padding="9,5" Margin="1" Background="Transparent"
                             BorderThickness="1" BorderBrush="Transparent">
                         <ContentPresenter HorizontalAlignment="Center" VerticalAlignment="Center" />
                     </Border>

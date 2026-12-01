@@ -85,6 +85,7 @@
   "ByNameToggle": "Match by file name only (exe from any folder)",
   "SendVia": "Send traffic through",
   "Advanced": "Advanced",
+  "KillSwitch": "Kill switch",
   "KillSwitchDesc": "If the adapter disappears, the program loses network access instead of going through another adapter",
   "RuleEnabled": "Rule enabled",
   "RuleEnabledDesc": "A disabled rule is kept but has no effect",
